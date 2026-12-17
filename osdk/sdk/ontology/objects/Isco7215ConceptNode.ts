@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JobSite } from './JobSite.js';
+import type { Isco7215SchemeEntry } from './Isco7215SchemeEntry.js';
+import type { Isco7215CrosswalkEdge } from './Isco7215CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WorkRecord {
+export namespace Isco7215ConceptNode {
   export type PropertyKeys =
-    | 'activitySummary'
-    | 'activityType'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApproved'
-    | 'loggedAt'
-    | 'loggedBy'
-    | 'recordId'
-    | 'siteId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly loggedAtSite: $SingleLinkAccessor<JobSite>;
+    readonly crosswalkEdges: Isco7215CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7215SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivitySummary'
+     *   display name: 'CanonicalLabel'
      */
-    readonly activitySummary: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActivityType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activityType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +91,33 @@ export namespace WorkRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApproved'
+     *   display name: 'HierarchyDepth'
      */
-    readonly governorApproved: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoggedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly loggedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoggedBy'
+     *   display name: 'ParentConceptCode'
      */
-    readonly loggedBy: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace WorkRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WorkRecord, WorkRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7215ConceptNode, Isco7215ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkRecord.Props = keyof WorkRecord.Props,
-  > = $Osdk.Instance<WorkRecord, OPTIONS, K>;
+    K extends keyof Isco7215ConceptNode.Props = keyof Isco7215ConceptNode.Props,
+  > = $Osdk.Instance<Isco7215ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkRecord.Props = keyof WorkRecord.Props,
+    K extends keyof Isco7215ConceptNode.Props = keyof Isco7215ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WorkRecord extends $ObjectTypeDefinition {
+export interface Isco7215ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WorkRecord';
-  primaryKeyApiName: 'recordId';
+  apiName: 'Isco7215ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WorkRecord.ObjectSet;
-    props: WorkRecord.Props;
-    linksType: WorkRecord.Links;
-    strictProps: WorkRecord.StrictProps;
-    requiredProps: 'recordId';
-    apiName: 'WorkRecord';
-    description: 'A logged work-record entry capturing coordination activities, scheduling decisions, and logistics events at a job site.';
-    displayName: 'Work Record';
+    objectSet: Isco7215ConceptNode.ObjectSet;
+    props: Isco7215ConceptNode.Props;
+    linksType: Isco7215ConceptNode.Links;
+    strictProps: Isco7215ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco7215ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-7215 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +169,43 @@ export interface WorkRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      loggedAtSite: $ObjectMetadata.Link<JobSite, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco7215CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco7215SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'recordId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActivitySummary'
+       *   display name: 'CanonicalLabel'
        */
-      activitySummary: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActivityType'
+       *   display name: 'CanonicalTargetId'
        */
-      activityType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +233,33 @@ export interface WorkRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApproved'
+       *   display name: 'HierarchyDepth'
        */
-      governorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoggedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoggedBy'
+       *   display name: 'ParentConceptCode'
        */
-      loggedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'SchemeEntryId'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface WorkRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WorkRecord';
+    rid: 'ri.Isco7215ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'recordId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WorkRecord = {
+export const Isco7215ConceptNode = {
   type: 'object',
-  apiName: 'WorkRecord',
+  apiName: 'Isco7215ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'recordId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WorkRecord',
+    rid: 'ri.Isco7215ConceptNode',
   },
-} satisfies WorkRecord & { internalDoNotUseMetadata: { rid: string } } as WorkRecord;
+} satisfies Isco7215ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco7215ConceptNode;
