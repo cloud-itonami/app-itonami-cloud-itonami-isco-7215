@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JobSite } from './JobSite.js';
+import type { Isco7215ConceptNode } from './Isco7215ConceptNode.js';
+import type { Isco7215Receipt } from './Isco7215Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SafetyConcern {
+export namespace Isco7215SchemeEntry {
   export type PropertyKeys =
-    | 'concernId'
-    | 'concernType'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'reportedAt'
-    | 'reportedBy'
-    | 'resolved'
-    | 'severity'
-    | 'siteId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly relatedSite: $SingleLinkAccessor<JobSite>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco7215ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco7215Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConcernId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly concernId: $PropType['string'];
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConcernType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly concernType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +88,33 @@ export namespace SafetyConcern {
     /**
      *   property status: active
      *
-     *   display name: 'ReportedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportedBy'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reportedBy: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Resolved'
+     *   display name: 'RevisionLabel'
      */
-    readonly resolved: $PropType['boolean'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'SchemeCode'
      */
-    readonly severity: $PropType['integer'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -117,35 +130,35 @@ export namespace SafetyConcern {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SafetyConcern, SafetyConcern.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7215SchemeEntry, Isco7215SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyConcern.Props = keyof SafetyConcern.Props,
-  > = $Osdk.Instance<SafetyConcern, OPTIONS, K>;
+    K extends keyof Isco7215SchemeEntry.Props = keyof Isco7215SchemeEntry.Props,
+  > = $Osdk.Instance<Isco7215SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyConcern.Props = keyof SafetyConcern.Props,
+    K extends keyof Isco7215SchemeEntry.Props = keyof Isco7215SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SafetyConcern extends $ObjectTypeDefinition {
+export interface Isco7215SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SafetyConcern';
-  primaryKeyApiName: 'concernId';
+  apiName: 'Isco7215SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SafetyConcern.ObjectSet;
-    props: SafetyConcern.Props;
-    linksType: SafetyConcern.Links;
-    strictProps: SafetyConcern.StrictProps;
-    requiredProps: 'concernId';
-    apiName: 'SafetyConcern';
-    description: 'A flagged safety issue or hazard identified during site operations that requires review by the governor-gated actor.';
-    displayName: 'Safety Concern';
+    objectSet: Isco7215SchemeEntry.ObjectSet;
+    props: Isco7215SchemeEntry.Props;
+    linksType: Isco7215SchemeEntry.Links;
+    strictProps: Isco7215SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco7215SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-7215).';
+    displayName: 'ISCO-7215 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +166,39 @@ export interface SafetyConcern extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      relatedSite: $ObjectMetadata.Link<JobSite, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco7215ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco7215Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'concernId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConcernId'
+       *   display name: 'CanonicalParentScheme'
        */
-      concernId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConcernType'
+       *   display name: 'CanonicalTargetId'
        */
-      concernType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +226,33 @@ export interface SafetyConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReportedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      reportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportedBy'
+       *   display name: 'RepositoryAnchorId'
        */
-      reportedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Resolved'
+       *   display name: 'RevisionLabel'
        */
-      resolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'SchemeCode'
        */
-      severity: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'SchemeEntryId'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +266,21 @@ export interface SafetyConcern extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SafetyConcern';
+    rid: 'ri.Isco7215SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'concernId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SafetyConcern = {
+export const Isco7215SchemeEntry = {
   type: 'object',
-  apiName: 'SafetyConcern',
+  apiName: 'Isco7215SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'concernId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SafetyConcern',
+    rid: 'ri.Isco7215SchemeEntry',
   },
-} satisfies SafetyConcern & { internalDoNotUseMetadata: { rid: string } } as SafetyConcern;
+} satisfies Isco7215SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco7215SchemeEntry;

@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrewMember } from './CrewMember.js';
-import type { SafetyConcern } from './SafetyConcern.js';
-import type { EquipmentOrder } from './EquipmentOrder.js';
-import type { WorkRecord } from './WorkRecord.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
+import type { Isco7215SchemeEntry } from './Isco7215SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,30 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace JobSite {
+export namespace Isco7215Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastInspection'
-    | 'policyId'
-    | 'riskLevel'
-    | 'siteId'
-    | 'siteName'
-    | 'siteStatus'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly crewMembers: CrewMember.ObjectSet;
-    readonly equipmentOrders: EquipmentOrder.ObjectSet;
-    readonly governingPolicy: $SingleLinkAccessor<GovernorPolicy>;
-    readonly safetyConcerns: SafetyConcern.ObjectSet;
-    readonly workRecords: WorkRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7215SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,39 +70,39 @@ export namespace JobSite {
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'ReceiptId'
      */
-    readonly policyId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskLevel: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'RootCid'
      */
-    readonly siteId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteStatus'
+     *   display name: 'StorageBackend'
      */
-    readonly siteStatus: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,38 +115,44 @@ export namespace JobSite {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<JobSite, JobSite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7215Receipt, Isco7215Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof JobSite.Props = keyof JobSite.Props,
-  > = $Osdk.Instance<JobSite, OPTIONS, K>;
+    K extends keyof Isco7215Receipt.Props = keyof Isco7215Receipt.Props,
+  > = $Osdk.Instance<Isco7215Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof JobSite.Props = keyof JobSite.Props,
+    K extends keyof Isco7215Receipt.Props = keyof Isco7215Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface JobSite extends $ObjectTypeDefinition {
+export interface Isco7215Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'JobSite';
-  primaryKeyApiName: 'siteId';
+  apiName: 'Isco7215Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: JobSite.ObjectSet;
-    props: JobSite.Props;
-    linksType: JobSite.Links;
-    strictProps: JobSite.StrictProps;
-    requiredProps: 'siteId';
-    apiName: 'JobSite';
-    description: 'A physical construction site where rigging and cable-splicing crews are scheduled to perform coordination tasks.';
-    displayName: 'Job Site';
+    objectSet: Isco7215Receipt.ObjectSet;
+    props: Isco7215Receipt.Props;
+    linksType: Isco7215Receipt.Links;
+    strictProps: Isco7215Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7215Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7215.';
+    displayName: 'ISCO-7215 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,22 +160,24 @@ export interface JobSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewMembers: $ObjectMetadata.Link<CrewMember, true>;
-      equipmentOrders: $ObjectMetadata.Link<EquipmentOrder, true>;
-      governingPolicy: $ObjectMetadata.Link<GovernorPolicy, false>;
-      safetyConcerns: $ObjectMetadata.Link<SafetyConcern, true>;
-      workRecords: $ObjectMetadata.Link<WorkRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco7215SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'siteId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,39 +205,39 @@ export interface JobSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'ReceiptId'
        */
-      policyId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'RootCid'
        */
-      siteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'SchemeEntryId'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteStatus'
+       *   display name: 'StorageBackend'
        */
-      siteStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,22 +250,28 @@ export interface JobSite extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.JobSite';
+    rid: 'ri.Isco7215Receipt';
     status: 'ACTIVE';
-    titleProperty: 'siteId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const JobSite = {
+export const Isco7215Receipt = {
   type: 'object',
-  apiName: 'JobSite',
+  apiName: 'Isco7215Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'siteId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.JobSite',
+    rid: 'ri.Isco7215Receipt',
   },
-} satisfies JobSite & { internalDoNotUseMetadata: { rid: string } } as JobSite;
+} satisfies Isco7215Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7215Receipt;
